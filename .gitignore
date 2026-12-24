@@ -21,3 +21,6 @@ data/analysis/*
 
 
 .vscode/
+
+.DS_Store
+Thumbs.db
