@@ -119,6 +119,7 @@ From `95,824` eligible delivered orders (`654` excluded: `8` missing delivery da
 | Repeat vs. One-Time AOV (`Repeat − One-Time`) | 2,801 / 90,557 | 132,278,203.0 | `0.000104` | `0.000104` | **`+0.0430`** | **`+4.59` BRL (`[0.66, 7.41]`)** | **Negligible** |
 
 - These findings demonstrate **statistical association**, not causation.
+- **Methodological caution (bootstrap CI):** Because review scores are discrete integers (1–5) heavily concentrated at `1` and `5`, the bootstrapped 95% CI for the delivery-delay median difference is degenerate (`[-3.00, -3.00]`). This should **not** be interpreted as proof that the true population median difference is literally 3.00 points; interpret it alongside the full observed distributions and Cliff's delta (`-0.5538`, Large).
 - In Analysis 2, one-time buyers actually show a higher *mean* AOV (`160.73` vs. `145.85` BRL) because of right-tail outliers; the median difference is tiny (`+4.59` BRL).
 
 ---
@@ -143,10 +144,10 @@ From `95,824` eligible delivered orders (`654` excluded: `8` missing delivery da
    - *Target outcome:* Preserve existing repeat-buyer momentum and lift 12-month spend per repeat customer.
    - *Measurement:* Segment migration rate (e.g., % moving to `Champions` / `Loyal Customers`) and incremental delivered orders.
 
-4. **Protect High-Value & High-Ticket Categories (`health_beauty`, `watches_gifts`, `computers`)**
-   - *Supporting finding:* `health_beauty` (`9.33%`) and `watches_gifts` (`8.82%`) lead product revenue, while `computers` averages `BRL 1,098.92` per item.
-   - *Action:* Prioritize inventory availability, seller SLA compliance, and delivery reliability on top-revenue and high-ticket categories.
-   - *Target outcome:* Protect core revenue drivers and reduce high-value dissatisfaction.
+4. **Protect Top-Revenue Categories and Monitor High-Price Categories (`health_beauty`, `watches_gifts`, `computers`)**
+   - *Supporting finding:* `health_beauty` (`9.33%`) and `watches_gifts` (`8.82%`) are the top overall revenue-generating categories. By contrast, `computers` has a very high average item price (`BRL 1,098.92`), but represents a much smaller overall revenue base (`BRL 218,684.14` across `199` items) — high average item price alone does not imply high total revenue importance.
+   - *Action:* Prioritize inventory availability and seller SLA compliance on top revenue-generating categories, while maintaining careful delivery/packaging quality on high-ticket categories where a single delayed or damaged item carries high per-order value.
+   - *Target outcome:* Protect core revenue drivers and reduce high-ticket customer dissatisfaction.
    - *Measurement:* Category revenue share, category-level late-delivery rate, and category average review score.
 
 5. **Run Win-Back Pilots on `At Risk` and `Cannot Lose Them` Repeat Buyers**
@@ -159,7 +160,7 @@ From `95,824` eligible delivered orders (`654` excluded: `8` missing delivery da
    - *Supporting finding:* `1,537` delivered item rows (`BRL 170,726.63` product revenue) have missing category names mapped to `Unknown`.
    - *Action:* Enforce mandatory category tagging at seller listing time and backfill missing mappings where possible.
    - *Target outcome:* More accurate merchandising, cross-sell targeting, and category reporting.
-   - *Measurement:* Share of delivered items and revenue classified as `Unknown` (target: `< 0.2%`).
+   - *Measurement:* Share of delivered items and revenue classified as `Unknown` (proposed operational target: `< 0.2%`; not derived from the analysis).
 
 ---
 
